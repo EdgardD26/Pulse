@@ -1,0 +1,27 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Preparar Rust estable
+        run: rustup toolchain install stable --profile minimal --component rustfmt
+      - name: Comprobar el formato
+        run: cargo +stable fmt --all -- --check
+      - name: Ejecutar las pruebas
+        run: cargo +stable test --locked --bin pulse
+      - name: Compilar Pulse y el ejemplo de DirectX
+        run: cargo +stable build --locked --release --bin pulse --example dx
