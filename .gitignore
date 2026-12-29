@@ -1,0 +1,34 @@
+# Cargo y empaquetado de Windows
+/target/
+/Pulse.exe
+/cab.ddf
+/pulse.cab
+/setup.inf
+/setup.rpt
+*.msi
+*.pdb
+
+# Sesiones, exportaciones y diagnósticos locales
+*.csv
+*.zip
+*.parcial
+*.etl
+*.log
+*.err
+*.dmp
+panel.bmp
+Pulse-Test-*/
+Sesiones/
+
+# Ajustes del equipo y credenciales
+/.cargo/credentials*
+.env
+.env.*
+*.pfx
+*.key
+*.pem
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
